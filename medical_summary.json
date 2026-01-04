@@ -1,0 +1,16 @@
+{
+  "Patient_Name": "Janet Jones",
+  "Symptoms": [
+    "Neck Pain",
+    "Head impact",
+    "Back Pain",
+    "General Discomfort"
+  ],
+  "Diagnosis": "Whiplash injury",
+  "Treatment": [
+    "10 physiotherapy sessions",
+    "Painkillers"
+  ],
+  "Current_Status": "discomfort",
+  "Prognosis": "within six months"
+}

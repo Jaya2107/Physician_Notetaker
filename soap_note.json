@@ -1,0 +1,18 @@
+{
+  "Subjective": {
+    "Chief_Complaint": "Neck and back pain",
+    "History_of_Present_Illness": "I had hit my head on the steering wheel, and I could feel pain in my neck and back almost right away. The first four weeks were rough. I had to take painkillers regularly. I had ten sessions of physiotherapy."
+  },
+  "Objective": {
+    "Physical_Exam": "Everything looks good. Your cervical spine and lumbar spine have a full range of movement.",
+    "Observations": "Patient appears in normal health, normal gait."
+  },
+  "Assessment": {
+    "Diagnosis": "Whiplash injury and lower back strain",
+    "Severity": "Mild, improving"
+  },
+  "Plan": {
+    "Treatment": "Continue physiotherapy as needed, use analgesics for pain relief.",
+    "Follow-Up": "Patient to return if pain worsens or persists beyond six months."
+  }
+}

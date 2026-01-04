@@ -1,0 +1,41 @@
+Physician Notetaker - Project Answers
+
+1. Medical NLP Summarization
+
+Q: How would you handle ambiguous or missing medical data?
+A:
+If the model isn't sure about a word (low confidence score), I wouldn't let it guess. Instead, I’d flag it for a human to check. For missing data—like if a patient doesn't mention a specific symptom—I would code the system to output "Not Mentioned" or "N/A" rather than leaving it blank or making something up. In my code, I used a hybrid approach: if the AI missed the diagnosis, I added a fallback rule to check for keywords like "whiplash" so we don't miss obvious things.
+
+Q: What pre-trained NLP models would you use for medical summarization?
+A:
+General models like standard BERT or GPT aren't great with medical jargon. I would use domain-specific models like:
+1. "BioBERT" or "ClinicalBERT": These are already trained on medical papers (PubMed) and clinical notes, so they understand terms like "analgesics" better.
+2. "T5-Small" or "BART": These are good for summarization tasks.
+For this project, I used 'distilbert' for the Question-Answering part because it's fast and accurate enough for extracting specific details.
+
+
+2. Sentiment & Intent Analysis
+
+Q: How would you fine-tune BERT for medical sentiment detection?
+A:
+To fine-tune BERT, I would take a pre-trained model and "freeze" the bottom layers (so it keeps its knowledge of English grammar). Then, I would only retrain the top layer using a medical dataset where patient comments are labeled as "Anxious" or "Neutral." This helps the model understand that phrases like "I'm worried about the pain" are significant in a medical context, whereas a normal model might just see them as negative sentiment.
+
+Q: What datasets would you use for training a healthcare-specific sentiment model?
+A:
+I would look for public datasets like:
+1. MIMIC-III: This is the industry standard for clinical notes (de-identified).
+2. WebMD or Drugs.com reviews: We could scrape patient reviews from these sites since they often contain emotional language about symptoms and recovery.
+
+
+3. SOAP Note Generation
+
+Q: How would you train an NLP model to map medical transcripts into SOAP format?
+A:
+I would use a Sequence-to-Sequence (Seq2Seq) model like T5. You would need a dataset of pairs: the input would be the raw conversation, and the target output would be the clean SOAP note. The model learns to "translate" the messy dialogue into the structured format. 
+To make it easier, I would probably split the task: train one model to extract the "Subjective" part (patient quotes) and another rule-based script to extract "Objective" data (numbers/measurements).
+
+Q: What techniques would improve the accuracy of SOAP note generation?
+A:
+1. Hybrid Approach: Use AI for the text summaries but use Rule-Based logic (Regex) for things that must be exact, like blood pressure numbers or medication dosages.
+2. Medical Term Mapping: Use a dictionary to automatically swap common words for professional ones (e.g., changing "neck pain" to "cervicalgia") so the note sounds professional.
+3. Few-Shot Learning: If using a large model, giving it 2-3 examples of perfect SOAP notes in the prompt helps it understand the structure much better.
